@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkers Match</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="game-page">
+    <div id="app">
+      <header class="game-header">
+        <div class="brand">
+          <img src="images/Logo.png" alt="Checkers Online logo" class="brand-logo" />
+          <h1>Checkers Online</h1>
+          <p id="game-status" class="game-status"></p>
+        </div>
+        <div class="game-actions">
+          <div id="user-chip" class="user-chip"></div>
+          <button id="leave-btn" class="secondary-btn">Leave Match</button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <section class="board-panel card">
+          <div class="board-toolbar">
+            <span class="code-chip" id="match-code"></span>
+            <button id="copy-code-btn" class="secondary-btn small">
+              Copy Code
+            </button>
+            <span id="turn-indicator" class="turn-pill"></span>
+          </div>
+          <div id="checkerboard" class="checkerboard"></div>
+          <div id="game-message" class="game-message"></div>
+        </section>
+
+        <aside class="info-panel">
+          <section class="card scoreboard-card">
+            <h2>Scoreboard</h2>
+            <div id="scoreboard" class="scoreboard"></div>
+          </section>
+
+          <section class="card players-card">
+            <h2>Players</h2>
+            <div id="players"></div>
+          </section>
+
+          <section class="card moves-card">
+            <div class="moves-header">
+              <h2>Moves</h2>
+              <span id="move-count" class="move-count"></span>
+            </div>
+            <ul id="moves-list"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <div id="leave-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h3>Leave Match?</h3>
+        <p>
+          Quitting early counts as a loss for you and awards the win to your
+          opponent. Are you sure you want to forfeit?
+        </p>
+        <div class="modal-actions">
+          <button id="confirm-leave-btn" class="danger-btn">
+            Forfeit Match
+          </button>
+          <button id="cancel-leave-btn" class="secondary-btn">
+            Stay in Game
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkers Online</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="lobby-page">
+    <div id="app">
+      <header class="app-header">
+        <div class="brand">
+          <img src="images/Logo.png" alt="Checkers Online logo" class="brand-logo" />
+          <h1>Checkers Online</h1>
+          <p class="tagline">Launch a match or join a friend with a code</p>
+        </div>
+        <div class="header-actions">
+          <div id="user-info" class="user-info hidden"></div>
+          <button id="logout-btn" class="secondary-btn hidden">Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="auth-section" class="card auth-card">
+          <div class="auth-header">
+            <h2 id="auth-title">Sign In</h2>
+            <p id="auth-subtitle">
+              Welcome back! Continue to your next match.
+            </p>
+          </div>
+          <form id="auth-form" class="auth-form">
+            <label class="input-label">
+              Username
+              <input
+                type="text"
+                id="username"
+                required
+                autocomplete="username"
+              />
+            </label>
+            <label class="input-label">
+              Password
+              <input
+                type="password"
+                id="password"
+                required
+                autocomplete="current-password"
+              />
+            </label>
+            <button type="submit" class="primary-btn full-width">
+              Continue
+            </button>
+            <p class="switch-text">
+              <span id="switch-mode">Need an account? Sign up</span>
+            </p>
+          </form>
+          <p id="auth-error" class="error-text"></p>
+        </section>
+
+        <section id="lobby-section" class="hidden">
+          <div class="card lobby-controls">
+            <div class="controls-header">
+              <h2>Lobby</h2>
+              <p>Create a private room or join a match with a six-letter code.</p>
+            </div>
+            <div class="controls">
+              <button id="create-game-btn" class="primary-btn">
+                Create Game
+              </button>
+              <div class="join-form">
+                <input
+                  type="text"
+                  id="join-code"
+                  placeholder="Enter match code"
+                  maxlength="6"
+                />
+                <button id="join-game-btn">Join</button>
+              </div>
+            </div>
+            <p id="lobby-message" class="info-text"></p>
+          </div>
+
+          <div class="dashboard">
+            <section class="card summary-card">
+              <h2>Your Stats</h2>
+              <div class="summary-grid" id="player-summary"></div>
+            </section>
+
+            <section class="card leaderboard-card">
+              <h2>Leaderboard</h2>
+              <ul id="leaderboard"></ul>
+            </section>
+
+            <section class="card history-card">
+              <h2>Recent Matches</h2>
+              <ul id="history"></ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
